@@ -1,0 +1,60 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "types": ["vite/client"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@": ["./src"],
+      "@/*": ["./src/*"],
+      "@app": ["./src/app"],
+      "@app/*": ["./src/app/*"],
+      "@pages": ["./src/app/pages"],
+      "@pages/*": ["./src/app/pages/*"],
+      "@components": ["./src/app/components"],
+      "@components/*": ["./src/app/components/*"],
+      "@layouts": ["./src/app/layouts"],
+      "@layouts/*": ["./src/app/layouts/*"],
+      "@providers": ["./src/app/providers"],
+      "@providers/*": ["./src/app/providers/*"],
+      "@router": ["./src/app/router"],
+      "@router/*": ["./src/app/router/*"],
+      "@hooks": ["./src/app/hooks"],
+      "@hooks/*": ["./src/app/hooks/*"],
+      "@utils": ["./src/app/utils"],
+      "@utils/*": ["./src/app/utils/*"],
+      "@lib": ["./src/app/lib"],
+      "@lib/*": ["./src/app/lib/*"],
+      "@data": ["./src/app/data"],
+      "@data/*": ["./src/app/data/*"],
+      "@styles": ["./src/app/styles"],
+      "@styles/*": ["./src/app/styles/*"],
+      "@app-types": ["./src/app/app-types"],
+      "@app-types/*": ["./src/app/app-types/*"],
+      "@services": ["./src/app/services"],
+      "@services/*": ["./src/app/services/*"]
+    },
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true
+  },
+  "include": ["src"]
+}
+
