@@ -1,29 +1,9 @@
-import { useEffect, useState } from 'react'
-import { Card, CardHeader, CardTitle, CardContent } from '@components'
-import { adminService } from '@services/api/adminService'
+import { Card, CardContent, CardHeader, CardTitle } from '@components'
+
+import { useMonitoring } from '@providers'
 
 function MonitoringPage() {
-  const [metrics, setMetrics] = useState<Record<string, any> | null>(null)
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    fetchMetrics()
-    const interval = setInterval(fetchMetrics, 30000) // Refresh every 30 seconds
-    return () => clearInterval(interval)
-  }, [])
-
-  const fetchMetrics = async () => {
-    try {
-      const response = await adminService.getSystemMetrics()
-      if (response.success && response.data) {
-        setMetrics(response.data.metrics)
-      }
-    } catch (error) {
-      console.error('Failed to fetch metrics:', error)
-    } finally {
-      setLoading(false)
-    }
-  }
+  const { metrics, loading } = useMonitoring()
 
   if (loading) {
     return <div className="text-slate-400">Loading metrics...</div>
@@ -64,4 +44,3 @@ function MonitoringPage() {
 }
 
 export default MonitoringPage
-

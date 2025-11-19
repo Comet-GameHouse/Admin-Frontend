@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
-import { Card, CardHeader, CardTitle, CardContent, Button } from '@components'
-import { adminService, type User, type ActivityLog } from '@services/api/adminService'
+import { Link, useParams } from 'react-router-dom'
+
+import { Card, CardContent, CardHeader, CardTitle } from '@components'
+import { userService, type ActivityLog, type User } from '@services/api'
 
 function UserDetailPage() {
   const { id } = useParams()
@@ -19,7 +20,7 @@ function UserDetailPage() {
     if (!id) return
     setLoading(true)
     try {
-      const response = await adminService.getUser(id)
+      const response = await userService.getUser(id)
       if (response.success && response.data) {
         setUser(response.data.user)
         setActivity(response.data.activity || [])

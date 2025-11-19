@@ -1,37 +1,9 @@
-import { useEffect, useState } from 'react'
-import { Card, CardHeader, CardTitle, CardContent, Input, Button, Pagination, Loading } from '@components'
-import { adminService, type ActivityLog } from '@services/api/adminService'
+import { Card, CardContent, CardHeader, CardTitle, Input, Loading, Pagination } from '@components'
+
+import { useActivity } from '@providers'
 
 function ActivityLogsPage() {
-  const [logs, setLogs] = useState<ActivityLog[]>([])
-  const [loading, setLoading] = useState(true)
-  const [userIdFilter, setUserIdFilter] = useState('')
-  const [page, setPage] = useState(1)
-  const [itemsPerPage, setItemsPerPage] = useState(50)
-  const [total, setTotal] = useState(0)
-
-  useEffect(() => {
-    fetchLogs()
-  }, [page, userIdFilter, itemsPerPage])
-
-  const fetchLogs = async () => {
-    setLoading(true)
-    try {
-      const response = await adminService.getActivityLogs({
-        page,
-        limit: itemsPerPage,
-        userId: userIdFilter || undefined,
-      })
-      if (response.success && response.data) {
-        setLogs(response.data.logs)
-        setTotal(response.data.total)
-      }
-    } catch (error) {
-      console.error('Failed to fetch activity logs:', error)
-    } finally {
-      setLoading(false)
-    }
-  }
+  const { logs, loading, total, currentPage, itemsPerPage, userIdFilter, setCurrentPage, setItemsPerPage, setUserIdFilter } = useActivity()
 
   return (
     <div className="space-y-6">
@@ -49,7 +21,7 @@ function ActivityLogsPage() {
               value={userIdFilter}
               onChange={(e) => {
                 setUserIdFilter(e.target.value)
-                setPage(1)
+                setCurrentPage(1)
               }}
               leftIcon="magnifying-glass"
               className="w-64"
@@ -91,16 +63,14 @@ function ActivityLogsPage() {
               </div>
               <div className="mt-4 pt-4 border-t border-slate-700">
                 <Pagination
-                  currentPage={page}
+                  currentPage={currentPage}
                   totalPages={Math.ceil(total / itemsPerPage)}
                   totalItems={total}
                   itemsPerPage={itemsPerPage}
-                  onPageChange={(newPage) => {
-                    setPage(newPage)
-                  }}
+                  onPageChange={setCurrentPage}
                   onItemsPerPageChange={(newItemsPerPage) => {
                     setItemsPerPage(newItemsPerPage)
-                    setPage(1)
+                    setCurrentPage(1)
                   }}
                   showItemsPerPage={true}
                   showInfo={true}
@@ -116,4 +86,3 @@ function ActivityLogsPage() {
 }
 
 export default ActivityLogsPage
-

@@ -1,9 +1,11 @@
-import { Outlet, Link, useLocation } from 'react-router-dom'
+import { Link, Outlet, useLocation } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import type { IconProp } from '@fortawesome/fontawesome-svg-core'
+
 import { useAuth } from '@hooks'
 import cn from '@lib/cn'
 
-const NAV_ITEMS = [
+const NAV_ITEMS: Array<{ path: string; label: string; icon: IconProp }> = [
   { path: '/', label: 'Dashboard', icon: 'chart-line' },
   { path: '/users', label: 'Users', icon: 'users' },
   { path: '/support', label: 'Support', icon: 'headset' },
